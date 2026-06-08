@@ -1,7 +1,8 @@
 """
-ASSIST OS — FastAPI App Bootstrapper v3.0
-Full 10-step architecture: SSE telemetry, Smart Memory, Multi-agent,
-Model router, Execution adapters, Fine-tuning stack.
+ASSIST OS — FastAPI App Bootstrapper v4.0.0
+Enterprise-grade agentic AI Operating System with production-ready features:
+SSE telemetry, Smart Memory, Multi-agent orchestration, Dynamic model routing,
+Execution adapters, Fine-tuning stack, and comprehensive observability.
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -27,21 +28,23 @@ from src.memory.router import router as memory_router
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    print("✅ ASSIST OS v3.0 — All 10-step architecture modules online.")
+    print("✅ ASSIST OS v4.0.0 — Enterprise-grade agentic AI OS online.")
+    print("📊 Telemetry: Enabled | 🧠 Memory: Enabled | 🤖 Agents: Enabled")
+    print("🔐 Auth: Enabled | 📈 Prometheus: Ready | 🔍 Tracing: Available")
     yield
     await engine.dispose()
-    print("🔴 ASSIST OS v3.0 shut down cleanly.")
+    print("🔴 ASSIST OS v4.0.0 shut down cleanly.")
 
 
 SHOW_DOCS_IN = {"local", "staging"}
 app_kwargs: dict[str, Any] = {
-    "title": "ASSIST OS",
+    "title": "ASSIST OS v4.0.0",
     "description": (
-        "Local-first, enterprise-grade agentic AI Operating System. "
-        "10-step architecture: Smart Memory · Multi-LLM · Agent Registry · "
-        "Execution Adapters · Fine-Tuning Stack."
+        "Enterprise-grade agentic AI Operating System. "
+        "Features: Multi-agent orchestration · Smart memory · Dynamic model routing · "
+        "Real-time telemetry · Execution adapters · Fine-tuning pipeline · Connector ecosystem."
     ),
-    "version": "3.0.0",
+    "version": "4.0.0",
     "lifespan": lifespan,
 }
 if settings.ENVIRONMENT not in SHOW_DOCS_IN:
@@ -217,8 +220,9 @@ async def admin_overview():
         "models": provider_status(),
         "agents": registry.list_providers(),
         "memory_collections": list_collections(),
-        "version": "3.0.0",
-        "architecture": "10-step",
+        "version": "4.0.0",
+        "architecture": "enterprise-grade agentic AI",
+        "features": ["SSE-telemetry", "multi-agent", "smart-memory", "model-routing"],
     }
 
 
@@ -228,7 +232,22 @@ app.include_router(admin_router)
 # ── Health ────────────────────────────────────────────────────────────────────
 @app.get("/", tags=["Health"])
 async def root():
-    return {"status": "operational", "version": "3.0.0", "architecture": "10-step"}
+    return {
+        "status": "operational",
+        "version": "4.0.0",
+        "service": "ASSIST OS",
+        "architecture": "enterprise-grade agentic AI OS",
+    }
+
+
+@app.get("/health", tags=["Health"])
+async def health_check():
+    """Health check endpoint for container orchestration (Docker, Kubernetes)"""
+    return {
+        "status": "healthy",
+        "version": "4.0.0",
+        "timestamp": __import__("time").time(),
+    }
 
 
 @app.get("/health", tags=["Health"])
